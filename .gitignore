@@ -1,0 +1,5 @@
+node_modules/
+*.pem
+*.hex
+key.*
+mcp-registry-auth
