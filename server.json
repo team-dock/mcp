@@ -9,7 +9,7 @@
     { "src": "https://teamdock.ai/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
   ],
   "repository": {
-    "url": "https://github.com/team-dock/teamdock-mcp",
+    "url": "https://github.com/team-dock/mcp",
     "source": "github"
   },
   "remotes": [
