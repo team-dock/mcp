@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.teamdock/start",
+  "title": "Teamdock: start a shop",
+  "description": "Start a hosted WooCommerce shop, list your Teamdock workspaces and connect one. E-mail sign-in.",
+  "version": "1.0.0",
+  "websiteUrl": "https://teamdock.ai/mcp#shared",
+  "icons": [
+    { "src": "https://teamdock.ai/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "repository": {
+    "url": "https://github.com/team-dock/mcp",
+    "source": "github"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://teamdock.ai/mcp" }
+  ]
+}

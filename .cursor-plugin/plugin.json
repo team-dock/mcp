@@ -1,0 +1,11 @@
+{
+  "name": "teamdock",
+  "version": "1.0.0",
+  "description": "Start a hosted WooCommerce shop, see your Teamdock workspaces and connect one. Sign in with your e-mail address; every change in a shop waits for a person's yes.",
+  "author": { "name": "Teamdock" },
+  "homepage": "https://teamdock.ai/mcp",
+  "repository": "https://github.com/team-dock/mcp",
+  "license": "MIT",
+  "keywords": ["woocommerce", "ecommerce", "web-shop", "back-office", "peppol", "mcp"],
+  "logo": "assets/logo.svg"
+}

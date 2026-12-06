@@ -18,7 +18,7 @@
       "url": "https://{company}.teamdock.ai/mcp",
       "variables": {
         "company": {
-          "description": "Your Teamdock workspace name: the first part of your workspace address, e.g. 'acme' for acme.teamdock.ai. You sign in to that workspace (OAuth) when you connect. Pro and Max plans.",
+          "description": "Your Teamdock workspace name: the first part of your workspace address, e.g. 'acme' for acme.teamdock.ai. You sign in to that workspace (OAuth) when you connect. Shop, Pro and Max plans.",
           "isRequired": true
         }
       }
