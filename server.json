@@ -5,6 +5,9 @@
   "description": "WooCommerce back office: orders, customers, products, tickets, Peppol invoices. Changes need a yes.",
   "version": "1.3.0",
   "websiteUrl": "https://teamdock.ai/mcp",
+  "icons": [
+    { "src": "https://teamdock.ai/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
   "repository": {
     "url": "https://github.com/team-dock/teamdock-mcp",
     "source": "github"
@@ -12,10 +15,10 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://{workspace}.teamdock.ai/mcp",
+      "url": "https://{company}.teamdock.ai/mcp",
       "variables": {
-        "workspace": {
-          "description": "Your Teamdock workspace name: the part before .teamdock.ai in your workspace address.",
+        "company": {
+          "description": "Your Teamdock workspace name: the first part of your workspace address, e.g. 'acme' for acme.teamdock.ai. You sign in to that workspace (OAuth) when you connect. Pro and Max plans.",
           "isRequired": true
         }
       }

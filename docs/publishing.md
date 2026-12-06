@@ -15,12 +15,16 @@ quickstart, authentication, remote-servers). The registry is in preview and may 
   `teamdock.ai` (below).
 - **Version** `1.3.0`, the server's own version (`SERVER_VERSION` in the tenant-app). Every
   publish needs a version that was not published before: bump it with the server.
-- **One remote**, `streamable-http`, at `https://{workspace}.teamdock.ai/mcp`. The registry
-  allows variables in a remote URL; a client asks the person for `workspace` and fills it
-  in. The registry does not check that the URL answers, only that the name's domain is ours.
-  A workspace on its own domain cannot be expressed here; the README says it also works.
+- **One remote**, `streamable-http`, at `https://{company}.teamdock.ai/mcp`. The registry
+  allows variables in a remote URL, also in the host name; a client asks the person for
+  `company` and fills it in. Sign-in is not declared in `server.json`: clients find the
+  OAuth server from `/mcp` itself. The registry does not check that the URL answers, only
+  that the name's domain is ours. A workspace on its own domain cannot be expressed here; the
+  README says it also works.
 - **No packages**: Teamdock is not installed, it is reached.
 - **Description** at most 100 characters (the registry's limit; ours is 99).
+- Checked on 2026-12-06: `POST https://registry.modelcontextprotocol.io/v0.1/validate` answered
+  `{"valid":true,"issues":[]}` for this `server.json`.
 
 ## Steps
 
@@ -42,10 +46,9 @@ Keep `key.pem` in the password manager, never in a repository (`.gitignore` here
 **a) A file on teamdock.ai.** `https://teamdock.ai/.well-known/mcp-registry-auth` must
 answer `200` with the line from step 1 as plain text. The registry fetches it with
 `Accept: text/plain` and `User-Agent: mcp-registry/1.0`, follows **no** redirect, gives up
-after 15 seconds and refuses an HTML answer. In `teamdock-front-end` that is one route,
-for example `src/routes/.well-known/mcp-registry-auth/+server.ts` returning an environment
-value as `text/plain`, next to the existing `apple-app-site-association` route. Check that
-nginx's `teamdock.ai` vhost passes `/.well-known/` through and does not redirect it. Then:
+after 15 seconds and refuses an HTML answer. In `teamdock-front-end` that is a static file,
+`static/.well-known/mcp-registry-auth` (adapter-node serves `.well-known/`; the vhost passes
+it to node without a redirect). After the deploy:
 
 ```sh
 curl -sS -o - -w '\n%{http_code}\n' -H 'Accept: text/plain' -A 'mcp-registry/1.0' \
@@ -72,19 +75,22 @@ From this repository's folder:
 ```sh
 MCP_PRIVATE_KEY="$(openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" \
   mcp-publisher login http --domain teamdock.ai
-mcp-publisher validate
-mcp-publisher publish
+mcp-publisher validate server.json
+mcp-publisher publish server.json
 ```
 
-The environment variable keeps the key off the command line. Then look it up:
+The environment variable keeps the key off the command line. The first run prints
+`Expected proof record:`, which must match the hosted line; a 401 "token exchange failed"
+means the registry could not fetch it. Then look it up:
 
 ```sh
-curl -s 'https://registry.modelcontextprotocol.io/v0/servers?search=ai.teamdock'
+curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=ai.teamdock'
 ```
 
 ### Afterwards
 
-- Make this repository public first, so `repository.url` in `server.json` leads somewhere.
+- Make this repository public **before** publishing, or take `repository` out of
+  `server.json`: it should lead somewhere.
 - A new server version: regenerate the docs (`node scripts/generate.mjs`), bump `version`
   in `server.json`, publish again.
 - To rotate the key: publish both lines, switch, then remove the old one.
