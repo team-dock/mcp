@@ -1,6 +1,7 @@
 Copyright (c) 2026 Teamdock
 
-The documentation in this repository (README.md, docs/, catalog/ and server.json) is
+The documentation in this repository (README.md, docs/, catalog/, server.json and
+server-central.json) is
 licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 You may share and adapt it for any purpose, including commercially, as long as you give
@@ -9,5 +10,6 @@ appropriate credit, provide a link to the license, and indicate if changes were 
 Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 Summary:         https://creativecommons.org/licenses/by/4.0/
 
-The scripts in scripts/ are licensed under the MIT License; see scripts/LICENSE.
-The Teamdock name and logo are not licensed by either.
+The scripts in scripts/ and the Cursor plugin (.cursor-plugin/ and mcp.json) are licensed
+under the MIT License; see scripts/LICENSE.
+The Teamdock name and logo (assets/logo.svg) are not licensed by any of these.

@@ -26,6 +26,11 @@ quickstart, authentication, remote-servers). The registry is in preview and may 
 - Checked on 2026-12-06: `POST https://registry.modelcontextprotocol.io/v0.1/validate` answered
   `{"valid":true,"issues":[]}` for this `server.json`.
 
+A second entry, `server-central.json` (`ai.teamdock/start`, version `1.0.0`), is the server
+for everybody at `https://teamdock.ai/mcp` (`SERVER_INFO` in `teamdock-front-end`,
+`src/lib/server/mcp/server.ts`). The same domain proof covers it; publish it with
+`mcp-publisher publish server-central.json` after `server.json`. Validated on 2026-12-06.
+
 ## Steps
 
 ### 1. Make the key (once, on your own machine)

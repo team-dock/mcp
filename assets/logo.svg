@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Teamdock">
+	<circle cx="12" cy="12" r="12" fill="#2438ec"/>
+	<g transform="translate(5.28 5.28) scale(0.56)" style="color:#ffffff"><path d="M3 17H21M6 17V21M18 17V21M10 3V17M10 3L17 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+	<path d="M10 7L14 11H10Z" fill="currentColor"/></g>
+</svg>

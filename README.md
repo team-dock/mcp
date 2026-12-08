@@ -12,7 +12,40 @@ repository.
 
 - Product page: <https://teamdock.ai/mcp>
 - Tool reference: [docs/tools.md](docs/tools.md)
-- Plans: **Pro and Max** (handing work to worker beans is part of Max). See <https://teamdock.ai/pricing>.
+- Plans: **Shop, Pro and Max** (handing work to worker beans is part of Max). See <https://teamdock.ai/pricing>.
+- No workspace yet? [One address for everyone](#one-address-for-everyone-teamdockaimcp): start a shop from your assistant.
+
+## One address for everyone: teamdock.ai/mcp
+
+Besides every workspace's own server, Teamdock runs one server for everybody, with no
+workspace needed:
+
+```
+https://teamdock.ai/mcp
+```
+
+Sign in with your e-mail address (a code by mail, or Google). Five tools:
+
+| Tool | What it does |
+|---|---|
+| `whoami` | The address this connection is signed in with. |
+| `check_name` | Whether a shop name is free (it becomes `<name>.teamdock.ai`). |
+| `start_shop` | Start a Teamdock Shop (hosted WooCommerce with back office, 14 days free). Answers a Stripe checkout link for the person to open: nothing is charged until they finish there. |
+| `my_shops` | The workspaces the signed-in address pays for. |
+| `connect_shop` | How to add one of those workspaces as its own server, to work in the shop itself. |
+
+- **Claude:** Settings → Connectors → Add custom connector, paste the address.
+- **Cursor:** install the plugin in this repository (`.cursor-plugin/plugin.json` and
+  `mcp.json`), or [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Teamdock&config=eyJ1cmwiOiJodHRwczovL3RlYW1kb2NrLmFpL21jcCJ9).
+- **Perplexity:** Settings → Connectors → add a custom connector for a remote server.
+- **Claude Code:** `claude mcp add --transport http teamdock https://teamdock.ai/mcp`
+
+Signing in, for client authors: the same as below (OAuth 2.1, PKCE `S256`, public clients,
+Client ID Metadata Documents and Dynamic Client Registration), with the resource
+`https://teamdock.ai/mcp`. Access tokens last an hour; refresh tokens 30 days and are
+replaced on every use. Nothing is stored about the person beyond what the tokens carry; see
+[teamdock.ai/privacy](https://teamdock.ai/privacy#assistants), section 2b. Its registry
+entry is [`server-central.json`](server-central.json).
 
 ## Your server address
 
