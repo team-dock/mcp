@@ -76,7 +76,7 @@ claude mcp add --transport http teamdock https://yourcompany.teamdock.ai/mcp
 It then signs in to Teamdock the same way. Hermes does too.
 
 **A client that takes a key instead:** make a personal key under
-**Settings → Security → AI assistants** and send it as a bearer token:
+**Settings → AI → Your assistants** (open **Another assistant**) and send it as a bearer token:
 
 ```sh
 claude mcp add --transport http teamdock https://yourcompany.teamdock.ai/mcp \
@@ -136,7 +136,7 @@ needs, and whether it can be asked for many things at once.
 - **A note where it happened.** A change that was carried out leaves a note on the order or
   ticket: which assistant, for whom, approved by whom.
 - **Connections are personal.** You approve each one yourself, Teamdock keeps only a hash
-  of its tokens, and you can remove it at any moment under Settings → Security. An
+  of its tokens, and you can remove it at any moment under Settings → AI → Your assistants. An
   administrator can remove anyone's, or switch AI assistants off for the whole workspace.
 - **Logs hold no content.** Teamdock logs which tool was called, never what it said.
 
